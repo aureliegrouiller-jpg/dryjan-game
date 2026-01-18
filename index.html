@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sober Knight: Veganuary Vengeance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main game container -->
+    <div id="game-container">
+
+        <!-- Score display area -->
+        <div id="score-area">
+            <span id="player-name">🌙 Bruce Wayne</span>
+            <span id="timer-display">Time: <span id="timer">60</span>s</span>
+            <span>Score: <span id="score">0</span></span>
+            <span>Best: <span id="best-score">0</span></span>
+        </div>
+
+        <!-- Instructions for the player -->
+        <div id="instructions">
+            ↑/SPACE: Jump & Boost | ↓: Fast Fall | Avoid 🍗🥂 (-1) Collect 💧🥕 (+1)
+        </div>
+
+        <!-- Game area with canvas -->
+        <div id="game-area">
+            <canvas id="game-canvas"></canvas>
+
+            <!-- Floating score particles container -->
+            <div id="particles-container"></div>
+
+            <!-- Items spawned here dynamically -->
+            <div id="items-container"></div>
+        </div>
+
+        <!-- Story Intro Screen -->
+        <div id="intro-screen">
+            <div id="intro-content">
+                <!-- Split face portraits -->
+                <div id="split-face">
+                    <div id="bruce-side">
+                        <div class="portrait bruce-portrait">
+                            <div class="face">
+                                <div class="hair"></div>
+                                <div class="forehead"></div>
+                                <div class="eye left-eye"></div>
+                                <div class="nose"></div>
+                                <div class="mouth"></div>
+                                <div class="chin"></div>
+                                <div class="tuxedo">
+                                    <div class="lapel left-lapel"></div>
+                                    <div class="bowtie"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="name-label">BRUCE WAYNE</span>
+                    </div>
+                    <div id="divider"></div>
+                    <div id="batman-side">
+                        <div class="portrait batman-portrait">
+                            <div class="face batman-face">
+                                <div class="cowl">
+                                    <div class="ear left-ear"></div>
+                                    <div class="ear right-ear"></div>
+                                </div>
+                                <div class="eye-mask">
+                                    <div class="bat-eye left-eye"></div>
+                                    <div class="bat-eye right-eye"></div>
+                                </div>
+                                <div class="bat-nose"></div>
+                                <div class="bat-mouth"></div>
+                                <div class="bat-chin"></div>
+                            </div>
+                        </div>
+                        <span class="name-label batman-label">BATMAN</span>
+                    </div>
+                </div>
+
+                <h1>🦇 SOBER KNIGHT 🦇</h1>
+                <h2>Veganuary Vengeance</h2>
+
+                <div id="story-box">
+                    <p class="story-text">
+                        <strong>GOTHAM CITY - NEW YEAR'S EVE - 11:58 PM</strong>
+                    </p>
+                    <p class="story-text">
+                        <span class="highlight">BRUCE WAYNE</span> flees the Wayne Manor party.
+                        His resolution: defy <span class="villain">Drynuary</span> & <span class="villain">Veganuary</span>.
+                    </p>
+                    <p class="story-text">
+                        Run across rooftops for <strong>60 seconds</strong>.
+                        Collect healthy items, avoid temptations. <strong>End with score > 0 to transform!</strong>
+                    </p>
+                </div>
+
+                <div id="legend">
+                    <p><strong>↑/SPACE:</strong> Jump (tap again mid-air to boost higher!)</p>
+                    <p><strong>↓:</strong> Fast fall (dive down to dodge!)</p>
+                    <p><strong>COLLECT (+1):</strong> 💧 Water | 🥕 Carrots</p>
+                    <p><strong>AVOID (-1):</strong> 🍗 Chicken Wings | 🥂 Champagne</p>
+                    <p><strong>GOAL:</strong> Survive 60s with score > 0</p>
+                </div>
+
+                <p id="start-prompt">[ Press SPACE to begin ]</p>
+            </div>
+        </div>
+
+        <!-- Game Over Screen - LOSE (score <= 0) -->
+        <div id="game-over-lose" class="game-over-screen hidden">
+            <h1>💀 SOBRIETY FAILED! 💀</h1>
+            <p>The temptations were too strong...</p>
+            <p>Final Score: <span class="final-score">0</span></p>
+            <p class="restart-prompt">[ Press SPACE to try again ]</p>
+        </div>
+
+        <!-- Game Win Screen - Transform to Batman -->
+        <div id="game-win" class="game-over-screen hidden">
+            <div id="transformation">
+                <div id="transform-bruce" class="transform-figure">
+                    <div class="t-body"></div>
+                    <div class="t-head"></div>
+                    <div class="t-bowtie"></div>
+                </div>
+                <div id="transform-batman" class="transform-figure hidden">
+                    <div class="t-cape"></div>
+                    <div class="t-body batman-body"></div>
+                    <div class="t-head batman-head">
+                        <div class="t-ear left"></div>
+                        <div class="t-ear right"></div>
+                        <div class="t-mask"></div>
+                    </div>
+                </div>
+            </div>
+            <h1 id="win-title">🦇 SOBER KNIGHT PREVAILS! 🦇</h1>
+            <p id="win-subtitle">Bruce transforms into Batman!</p>
+            <p>Final Score: <span class="final-score">0</span></p>
+            <p class="restart-prompt">[ Press SPACE to play again ]</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

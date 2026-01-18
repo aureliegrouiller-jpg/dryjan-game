@@ -1,0 +1,755 @@
+/* ===========================================
+   SOBER KNIGHT: VEGANUARY VENGEANCE
+   Gotham Rooftop Runner Theme
+   =========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0a0a12;
+    font-family: 'Courier New', monospace;
+}
+
+/* --- Main Game Container --- */
+#game-container {
+    width: 800px;
+    background-color: #0d0d1a;
+    border: 3px solid #ffcc00;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+}
+
+/* --- Score Display Area --- */
+#score-area {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(to right, #1a1a2e, #2d2d44, #1a1a2e);
+    border-radius: 5px;
+    margin-bottom: 5px;
+}
+
+#player-name {
+    color: #ffcc00;
+}
+
+#score {
+    color: #4ecca3;
+}
+
+#best-score {
+    color: #ff6b6b;
+}
+
+#timer-display {
+    color: #ff00ff;
+}
+
+#timer {
+    color: #fff;
+    font-size: 18px;
+}
+
+/* --- Instructions --- */
+#instructions {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    padding: 5px;
+    margin-bottom: 5px;
+}
+
+/* --- Game Area --- */
+#game-area {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#items-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ===========================================
+   INTRO SCREEN - Split Face Design
+   =========================================== */
+
+#intro-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0a15 0%, #1a1030 50%, #0a0a15 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#intro-screen.hidden {
+    display: none;
+}
+
+#intro-content {
+    text-align: center;
+    padding: 15px;
+    width: 100%;
+}
+
+/* Split Face Portraits */
+#split-face {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 0;
+}
+
+#bruce-side, #batman-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#divider {
+    width: 3px;
+    height: 90px;
+    background: linear-gradient(to bottom, transparent, #ffcc00, transparent);
+    margin: 0 15px;
+}
+
+/* Portrait containers */
+.portrait {
+    width: 70px;
+    height: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bruce Wayne Portrait (CSS Art) */
+.bruce-portrait .face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.bruce-portrait .hair {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 20px;
+    background: #2a2a2a;
+    border-radius: 50% 50% 0 0;
+}
+
+.bruce-portrait .forehead {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 35px;
+    background: #e8c4a0;
+    border-radius: 50% 50% 40% 40%;
+}
+
+.bruce-portrait .eye {
+    position: absolute;
+    top: 30px;
+    width: 8px;
+    height: 5px;
+    background: #333;
+    border-radius: 50%;
+}
+
+.bruce-portrait .left-eye {
+    left: 22px;
+}
+
+.bruce-portrait .nose {
+    position: absolute;
+    top: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 10px;
+    background: #d4a574;
+    border-radius: 0 0 50% 50%;
+}
+
+.bruce-portrait .mouth {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 4px;
+    background: #c97878;
+    border-radius: 0 0 50% 50%;
+}
+
+.bruce-portrait .chin {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 15px;
+    background: #e8c4a0;
+    border-radius: 0 0 50% 50%;
+    z-index: -1;
+}
+
+.bruce-portrait .tuxedo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 20px;
+    background: #1a1a1a;
+    border-radius: 5px 5px 0 0;
+}
+
+.bruce-portrait .lapel {
+    position: absolute;
+    top: 2px;
+    width: 12px;
+    height: 15px;
+    background: #2a2a2a;
+}
+
+.bruce-portrait .left-lapel {
+    left: 5px;
+    transform: skewX(-10deg);
+}
+
+.bruce-portrait .bowtie {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 8px;
+    background: #1a1a1a;
+    border-radius: 2px;
+}
+
+.bruce-portrait .bowtie::before,
+.bruce-portrait .bowtie::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    width: 6px;
+    height: 6px;
+    background: #ffcc00;
+    border-radius: 1px;
+}
+
+.bruce-portrait .bowtie::before {
+    left: 0;
+    transform: skewX(-10deg);
+}
+
+.bruce-portrait .bowtie::after {
+    right: 0;
+    transform: skewX(10deg);
+}
+
+/* Batman Portrait (CSS Art) */
+.batman-portrait .batman-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.batman-portrait .cowl {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 45px;
+    background: #1a1a1a;
+    border-radius: 50% 50% 40% 40%;
+}
+
+.batman-portrait .ear {
+    position: absolute;
+    top: -15px;
+    width: 10px;
+    height: 20px;
+    background: #1a1a1a;
+}
+
+.batman-portrait .left-ear {
+    left: 5px;
+    transform: skewX(10deg);
+    border-radius: 50% 50% 0 0;
+}
+
+.batman-portrait .right-ear {
+    right: 5px;
+    transform: skewX(-10deg);
+    border-radius: 50% 50% 0 0;
+}
+
+.batman-portrait .eye-mask {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 12px;
+    background: #1a1a1a;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 5px;
+}
+
+.batman-portrait .bat-eye {
+    width: 12px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.batman-portrait .bat-nose {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 8px;
+    background: #e8c4a0;
+    border-radius: 0 0 50% 50%;
+}
+
+.batman-portrait .bat-mouth {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 5px;
+    background: #2a2a2a;
+    border-radius: 0 0 50% 50%;
+}
+
+.batman-portrait .bat-chin {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 18px;
+    background: #e8c4a0;
+    border-radius: 0 0 50% 50%;
+    z-index: -1;
+}
+
+.name-label {
+    color: #888;
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.batman-label {
+    color: #ffcc00;
+}
+
+/* Intro Text */
+#intro-content h1 {
+    color: #ffcc00;
+    font-size: 24px;
+    text-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+    margin-bottom: 3px;
+    letter-spacing: 2px;
+}
+
+#intro-content h2 {
+    color: #ff00ff;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+#story-box {
+    background: rgba(20, 15, 30, 0.9);
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 0 auto 10px;
+    max-width: 90%;
+    text-align: left;
+}
+
+.story-text {
+    color: #bbb;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.story-text:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    color: #ffcc00;
+    font-weight: bold;
+}
+
+.villain {
+    color: #ff4444;
+    font-weight: bold;
+}
+
+#legend {
+    color: #777;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+#legend p {
+    margin: 3px 0;
+}
+
+#start-prompt {
+    color: #ffcc00;
+    font-size: 14px;
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ===========================================
+   GAME OVER SCREENS
+   =========================================== */
+
+.game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10, 5, 15, 0.97);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    border-radius: 5px;
+}
+
+.game-over-screen.hidden {
+    display: none;
+}
+
+.game-over-screen h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px currentColor;
+}
+
+#game-over-fail h1 {
+    color: #ff4444;
+}
+
+#game-over-tempted h1 {
+    color: #ff8800;
+}
+
+#game-win h1 {
+    color: #ffcc00;
+}
+
+.game-over-screen p {
+    color: #aaa;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.final-score {
+    color: #ffcc00;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.restart-prompt {
+    color: #ffcc00 !important;
+    margin-top: 12px !important;
+    animation: blink 1s ease-in-out infinite;
+}
+
+/* ===========================================
+   TRANSFORMATION ANIMATION
+   =========================================== */
+
+#transformation {
+    position: relative;
+    width: 100px;
+    height: 120px;
+    margin-bottom: 15px;
+}
+
+.transform-figure {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 100px;
+}
+
+.transform-figure.hidden {
+    display: none;
+}
+
+/* Bruce Transform Figure */
+#transform-bruce .t-body {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 50px;
+    background: #1a1a1a;
+    border-radius: 5px 5px 0 0;
+}
+
+#transform-bruce .t-head {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 35px;
+    background: #e8c4a0;
+    border-radius: 50% 50% 40% 40%;
+}
+
+#transform-bruce .t-bowtie {
+    position: absolute;
+    bottom: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 8px;
+    background: #ffcc00;
+    border-radius: 2px;
+}
+
+/* Batman Transform Figure */
+#transform-batman .t-cape {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 70px;
+    background: #1a1a1a;
+    border-radius: 0 0 50% 50%;
+    animation: capeUnfurl 0.5s ease-out forwards;
+}
+
+@keyframes capeUnfurl {
+    0% { width: 40px; height: 30px; }
+    100% { width: 80px; height: 70px; }
+}
+
+#transform-batman .batman-body {
+    background: #2a2a3a;
+    width: 35px;
+    height: 45px;
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px 5px 0 0;
+    z-index: 1;
+}
+
+#transform-batman .batman-head {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 35px;
+    background: #1a1a1a;
+    border-radius: 50% 50% 40% 40%;
+    z-index: 2;
+}
+
+#transform-batman .t-ear {
+    position: absolute;
+    top: -12px;
+    width: 8px;
+    height: 15px;
+    background: #1a1a1a;
+    animation: earsGrow 0.3s ease-out forwards;
+}
+
+@keyframes earsGrow {
+    0% { height: 0; }
+    100% { height: 15px; }
+}
+
+#transform-batman .t-ear.left {
+    left: 2px;
+    transform: skewX(10deg);
+    border-radius: 50% 50% 0 0;
+}
+
+#transform-batman .t-ear.right {
+    right: 2px;
+    transform: skewX(-10deg);
+    border-radius: 50% 50% 0 0;
+}
+
+#transform-batman .t-mask {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 8px;
+    background: #0a0a0a;
+    border-radius: 3px;
+}
+
+#transform-batman .t-mask::before,
+#transform-batman .t-mask::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    width: 8px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+#transform-batman .t-mask::before {
+    left: 2px;
+}
+
+#transform-batman .t-mask::after {
+    right: 2px;
+}
+
+/* ===========================================
+   ITEM STYLES
+   =========================================== */
+
+.item {
+    position: absolute;
+    font-size: 28px;
+    z-index: 15;
+    transition: transform 0.1s;
+}
+
+.item-good {
+    filter: drop-shadow(0 0 8px rgba(0, 255, 100, 0.7));
+}
+
+.item-bad {
+    filter: drop-shadow(0 0 8px rgba(255, 0, 0, 0.7));
+}
+
+/* ===========================================
+   FLOATING SCORE PARTICLES
+   =========================================== */
+
+#particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 25;
+    overflow: hidden;
+}
+
+.score-particle {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 10px currentColor;
+    animation: floatUp 1s ease-out forwards;
+    pointer-events: none;
+}
+
+.score-particle.positive {
+    color: #00ff00;
+}
+
+.score-particle.negative {
+    color: #ff4444;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-30px) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(0.8);
+    }
+}
+
+/* Timer warning when low */
+#timer.warning {
+    color: #ff4444;
+    animation: timerPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
